@@ -1,0 +1,60 @@
+Summary of All Changes
+1. MarkerStyle → Made Immutable
+
+Changes
+
+Made all fields final
+
+Removed all setter methods
+
+Reason
+Flyweight objects must be immutable so they can be safely shared across many markers without risk of modification.
+
+2. MarkerStyleFactory → Implemented Caching
+
+Changes
+
+Added logic to store styles in Map<String, MarkerStyle>
+
+Returned existing style if the key already exists
+
+Created and cached a new style only if it doesn’t exist
+
+Reason
+Ensures identical style configurations reuse the same object, preventing thousands of duplicate objects.
+
+3. MapMarker → Stores Shared Style Instead of Creating One
+
+Changes
+
+Removed new MarkerStyle(...)
+
+Modified constructor to accept MarkerStyle style
+
+Now stores only:
+
+lat
+
+lng
+
+label
+
+shared MarkerStyle
+
+Reason
+Separates extrinsic state (marker-specific) from intrinsic state (shared style).
+
+4. MapDataSource → Uses the Factory
+
+Changes
+
+Created a MarkerStyleFactory
+
+Replaced direct style creation with:
+
+MarkerStyle style = factory.get(shape, color, size, filled);
+
+Passed the style into MapMarker.
+
+Reason
+Centralizes style creation so the factory can control sharing of styles.

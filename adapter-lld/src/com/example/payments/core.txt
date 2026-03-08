@@ -1,0 +1,20 @@
+Final Summary of All Changes
+New Files Added
+
+FastPayAdapter.java
+
+Implements PaymentGateway
+
+Delegates to FastPayClient.payNow()
+
+SafeCashAdapter.java
+
+Implements PaymentGateway
+
+Converts charge() → createPayment() → confirm()
+
+Modified File
+
+App.java
+
+Registered adapters instead of raw SDKs:

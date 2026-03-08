@@ -1,0 +1,60 @@
+Changes made:
+1.RealReport.java (Real Subject)
+Changes:
+*Moved expensive disk loading here.
+*Added loadFromDisk() method.
+*Added logs.
+
+Reasons:
+This becomes the RealSubject in Proxy pattern.
+
+Responsibilities:
+*heavy disk IO
+*real data
+*business logic
+Proxy should not contain heavy logic.
+
+2.ReportProxy.java (Proxy)
+Changes
+*Added RealReport reference
+*Implemented access control
+*Implemented lazy loading
+*Implemented caching
+
+Why:
+
+This class implements 3 proxy responsibilities:
+
+1️ Access Control:
+if (!accessControl.canAccess(user, classification))
+Blocks unauthorized users.
+
+2️ Lazy Loading:
+Real report is created only when needed
+if (realReport == null)
+Before first access:
+[proxy] lazy loading report R-303
+[disk] loading report R-303
+
+3️ Caching:
+Once loaded:
+realReport != null
+Second call:
+[disk] loading report ...
+does NOT happen again.
+
+3.ReportViewer.java and App.java
+Problem
+Old version depended on concrete class
+ReportFile
+This violates Dependency Inversion Principle.
+
+Why
+Now viewer depends on abstraction
+Report
+Meaning it works with:
+*RealReport
+*ReportProxy
+*Future implementations
+
+This is proper polymorphism.
